@@ -76,9 +76,9 @@ agy plugin install https://github.com/doudiu4ever/ai-marketplace/tree/main/plugi
 
 开发流程与协作文档工具，包含以下 skill：
 
-- **requirements-to-review**：先讨论并确认需求，再按 checklist 实现。逐步模式每项完成后循环审核与修复，等待用户确认才继续下一项；全量模式全部实现后统一循环审核与修复，交由人工验收。
+- **requirements-to-review**：开工前只读调查，逐条讨论需要你决定的问题。复述需求与计划后，等你明确同意开始才保存任务文档并实现。逐步模式每项审核通过后暂停，全量模式全部实现后统一审核。每轮先对照需求和项目实际用法逐项裁定，展示摘要后再执行必要的修复或补验。
 - **multi-agent-docs**：规范多个 AI agent 协作时的文档组织，保持入口文档同步、共享文档中立，避免工具专属规则混入通用说明。来自 [multi-agent-docs](https://github.com/doudiu4ever/multi-agent-docs)。
 
 安装后可直接要求“使用 requirements-to-review 流程”或“使用 multi-agent-docs 整理文档”。Claude Code 和 Antigravity (agy) 也可输入 `/dev-tool:requirements-to-review` 或 `/dev-tool:multi-agent-docs`。
 
-`requirements-to-review` 在进入实现前会与执行模式一并确认审核方式，显式注入上下文的独立审核与不带显式上下文、直接审核未提交变更的独立审核平级可选：Claude Code 可使用只读 reviewer，Codex 可使用 `codex review --uncommitted` 或 `codex review -`，Antigravity (agy) 可使用只读子代理（或可委派独立只读 reviewer 的已安装 skill）、本机可用的外部审核工具或手动审核方式。
+`requirements-to-review` 会先确认执行模式，再确认审核方式，已指定的选择直接沿用。可平级选择显式提供需求上下文的独立审核，或直接审核工作区未提交变更。Claude Code 可使用只读 reviewer，Codex 可使用 `codex review --uncommitted` 或 `codex review -`，Antigravity (agy) 可使用独立只读子代理、支持此类委派的已安装 skill、本机可用的外部审核工具或手动审核。
