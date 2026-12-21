@@ -76,7 +76,7 @@ agy plugin install https://github.com/doudiu4ever/ai-marketplace/tree/main/plugi
 
 开发流程与协作文档工具，包含以下 skill：
 
-- **requirements-to-review**：开工前只读调查，逐条讨论需要你决定的问题。复述需求与计划后，等你明确同意开始才保存任务文档并实现。逐步模式每项审核通过后暂停，全量模式全部实现后统一审核。每轮先对照需求和项目实际用法逐项裁定，展示摘要后再执行必要的修复或补验。
+- **requirements-to-review** 在开工前只读调查，逐条讨论需要你决定的问题。复述需求与计划后，等你明确同意开始才保存任务文档并实现。逐步模式每项审核通过后暂停，全量模式全部实现后统一审核。每轮独立审核全部未提交变更。执行者核对触发条件和改动前后的实际影响，逐项裁定并展示摘要后再修复或补验。即使本轮建议全部忽略，也继续复审，直到独立审核明确无问题且必要验证通过。
 - **multi-agent-docs**：规范多个 AI agent 协作时的文档组织，保持入口文档同步、共享文档中立，避免工具专属规则混入通用说明。来自 [multi-agent-docs](https://github.com/doudiu4ever/multi-agent-docs)。
 
 安装后可直接要求“使用 requirements-to-review 流程”或“使用 multi-agent-docs 整理文档”。Claude Code 和 Antigravity (agy) 也可输入 `/dev-tool:requirements-to-review` 或 `/dev-tool:multi-agent-docs`。
