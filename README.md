@@ -82,3 +82,24 @@ agy plugin install https://github.com/doudiu4ever/ai-marketplace/tree/main/plugi
 安装后可直接要求“使用 requirements-to-review 流程”或“使用 multi-agent-docs 整理文档”。Claude Code 和 Antigravity (agy) 也可输入 `/dev-tool:requirements-to-review` 或 `/dev-tool:multi-agent-docs`。
 
 `requirements-to-review` 会先确认执行模式，再确认审核方式，已指定的选择直接沿用。可平级选择显式提供需求上下文的独立审核，或直接审核工作区未提交变更。Claude Code 可使用只读 reviewer，Codex 可使用 `codex review --uncommitted` 或 `codex review -`，Antigravity (agy) 可使用独立只读子代理、支持此类委派的已安装 skill、本机可用的外部审核工具或手动审核。
+
+### dev-tool 中的远程开发
+
+安装 dev-tool 后可说“使用 remote-dev 打开 build 主机的 api 项目”。同一对话继续使用选定的远端项目，明确切换或返回本地。可组合 requirements-to-review 完成开发与审核。三端共用 [remote-dev Skill](plugins/dev-tool/skills/remote-dev/SKILL.md)，开发机需要 Linux amd64 或 arm64 及 Python 3.9+。目标机使用配套 Worker，Git 操作需要目标机 Git 和 exec 会话。没有配置 Hub 时仅提供安装状态查询，不会自动下载或启动服务。
+
+在 dev-tool 插件目录使用已有程序、授权下载或安装离线包。选择一种安装方式，已有 REMOTE_DEV_BIN 优先。
+
+```bash
+# 指定已有程序
+export REMOTE_DEV_BIN=/opt/remote-dev/bin/amd64/remote-dev
+export REMOTE_DEV_DIR="$HOME/.remote-dev-hub"
+python3 scripts/remote_dev.py check
+
+# 或从已发布的 GitHub Release 安装
+python3 scripts/remote_dev.py install --download
+
+# 或准备同目录的 .sha256 校验文件并离线安装
+python3 scripts/remote_dev.py install --archive /opt/packages/remote-dev-v0.8.0-linux.tar.gz
+```
+
+未发布版本使用本地包。托管安装的双架构文件位于 `~/.local/share/remote-dev/current`。按[安装说明](plugins/dev-tool/skills/remote-dev/references/setup.md)初始化 Hub，再启动或重新加载客户端。Codex 使用本市场安装路径和 .mcp.json，Claude Code 使用插件清单中的启动路径，Antigravity 使用 mcp_config.json。开发源码是 tools/remote-dev 子模块，插件运行时无需初始化子模块。

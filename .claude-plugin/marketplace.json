@@ -7,7 +7,7 @@
     {
       "name": "dev-tool",
       "source": "./plugins/dev-tool",
-      "description": "开发流程与多 agent 文档协作工具，涵盖需求确认、实现审核和文档规范。"
+      "description": "本地和远程开发、需求确认与独立审核、多 Agent 文档协作。"
     }
   ],
   "metadata": {

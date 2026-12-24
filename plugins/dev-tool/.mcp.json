@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "remote_dev": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "-c",
+        "import os,runpy; from pathlib import Path; home=Path(os.environ.get('CODEX_HOME') or Path.home()/'.codex'); root=Path(os.environ.get('CLAUDE_PLUGIN_ROOT') or home/'plugins/cache/ai-marketplace/dev-tool/0.3.0'); runpy.run_path(str(root/'scripts/remote_dev.py'),run_name='__main__')",
+        "mcp"
+      ],
+      "env_vars": [
+        "CODEX_HOME",
+        "REMOTE_DEV_DIR",
+        "REMOTE_DEV_BIN"
+      ]
+    }
+  }
+}

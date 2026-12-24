@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "remote_dev": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "${PLUGIN_ROOT}/scripts/remote_dev.py",
+        "mcp"
+      ]
+    }
+  }
+}

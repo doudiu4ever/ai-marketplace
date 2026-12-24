@@ -1,0 +1,3 @@
+[submodule "tools/remote-dev"]
+	path = tools/remote-dev
+	url = https://github.com/doudiu4ever/remote-dev.git
