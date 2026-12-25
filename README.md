@@ -85,7 +85,7 @@ agy plugin install https://github.com/doudiu4ever/ai-marketplace/tree/main/plugi
 
 ### dev-tool 中的远程开发
 
-安装 dev-tool 后可说“使用 remote-dev 打开 build 主机的 api 项目”。同一对话继续使用选定的远端项目，明确切换或返回本地。可组合 requirements-to-review 完成开发与审核。三端共用 [remote-dev Skill](plugins/dev-tool/skills/remote-dev/SKILL.md)，开发机需要 Linux amd64 或 arm64 及 Python 3.9+。目标机使用配套 Worker，Git 操作需要目标机 Git 和 exec 会话。没有配置 Hub 时仅提供安装状态查询，不会自动下载或启动服务。
+安装 dev-tool 后可说“使用 remote-dev 打开 build 主机的 api 项目”。同一对话继续使用选定的远端项目，明确切换或返回本地。可组合 requirements-to-review 完成开发与审核。三端共用 [remote-dev Skill](plugins/dev-tool/skills/remote-dev/SKILL.md)，开发机需要 Linux amd64 或 arm64 及 Python 3.9+。目标机使用配套 Worker，Git 操作需要目标机 Git 和 exec 会话。同一设备支持多个对话独立授权，权限可在对话内调整。未安装时可查询状态和建立对话绑定，只有明确同意后才下载、启动服务或授权。
 
 在 dev-tool 插件目录使用已有程序、授权下载或安装离线包。选择一种安装方式，已有 REMOTE_DEV_BIN 优先。
 
@@ -99,7 +99,7 @@ python3 scripts/remote_dev.py check
 python3 scripts/remote_dev.py install --download
 
 # 或准备同目录的 .sha256 校验文件并离线安装
-python3 scripts/remote_dev.py install --archive /opt/packages/remote-dev-v0.8.0-linux.tar.gz
+python3 scripts/remote_dev.py install --archive /opt/packages/remote-dev-v0.9.0-linux.tar.gz
 ```
 
-未发布版本使用本地包。托管安装的双架构文件位于 `~/.local/share/remote-dev/current`。按[安装说明](plugins/dev-tool/skills/remote-dev/references/setup.md)初始化 Hub，再启动或重新加载客户端。Codex 使用本市场安装路径和 .mcp.json，Claude Code 使用插件清单中的启动路径，Antigravity 使用 mcp_config.json。开发源码是 tools/remote-dev 子模块，插件运行时无需初始化子模块。
+未发布版本使用本地包。托管安装的双架构文件位于 `~/.local/share/remote-dev/current`。按[安装说明](plugins/dev-tool/skills/remote-dev/references/setup.md)初始化 Hub，在原对话复查连接。Codex 与 Claude Code 使用 .mcp.json，分别从本市场安装路径和 CLAUDE_PLUGIN_ROOT 启动。Antigravity 使用 mcp_config.json。开发源码是 tools/remote-dev 子模块，插件运行时无需初始化子模块。

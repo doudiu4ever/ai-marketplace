@@ -56,7 +56,7 @@ show_changes 省略 checkpoint 取得全部已暂存、未暂存、未跟踪变�
 
 ## 独立审核
 
-开发机先按[安装说明](setup.md)确定程序和 Hub 私有目录。将 HANDLE 和 STATE 替换为当前绑定的 workspace 和该仓库的 git_status 状态。用受限客户端连接指定工作区，示例为 `"$REMOTE_DEV_BIN" git review-mcp --dir "$REMOTE_DEV_DIR" --host build --root api --workspace HANDLE --state STATE`，子仓库加 `--repo modules/lib`。文件工具路径相对授权根，Git 工具限选定仓库。只给 Reviewer 这条 stdio 通道，禁用其他 MCP、Shell、文件写入和 Hub 管理入口。只读提示词不能隔离同账号的开发工具。
+开发机先按[安装说明](setup.md)确定程序和 Hub 私有目录。管理 CLI 通过原工作区句柄定位活动的 exec 授权。不要传 conversation、binding 或本地 CLI 的其他授权。将 HANDLE 和 STATE 替换为当前绑定的 workspace 和该仓库的 git_status 状态。用受限客户端连接指定工作区，示例为 `"$REMOTE_DEV_BIN" git review-mcp --dir "$REMOTE_DEV_DIR" --host build --root api --workspace HANDLE --state STATE`，子仓库加 `--repo modules/lib`。文件工具路径相对授权根，Git 工具限选定仓库。只给 Reviewer 这条 stdio 通道，禁用其他 MCP、Shell、文件写入和 Hub 管理入口。只读提示词不能隔离同账号的开发工具。
 
 无法隔离时，在开发机仓外用 `"$REMOTE_DEV_BIN" git export --dir "$REMOTE_DEV_DIR" --host build --root api --workspace HANDLE --state STATE --out NEW_FILE` 提取完整状态和补丁。按需补充任务文档、有效规则、忽略区、关联源码和测试。补充材料也要核对版本。只向已授权提供商与账号提供必要内容。材料齐全后交独立只读审核，核查所有涉及的仓库和接口，末尾重查每个 state。变更后重审。不能直接在开发机同名仓库运行未提交变更审核。
 

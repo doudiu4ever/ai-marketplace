@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "dev-tool",
   "displayName": "Dev Tool",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "本地和远程开发、需求确认与独立审核、多 Agent 文档协作。",
   "author": {
     "name": "chengy"
